@@ -1,9 +1,10 @@
 # Lean proofs for Schwarzschild Green function decomposition
 
 This branch provides rigorous Lean proofs for the Schwarzschild Green function
-decomposition. The proofs establish that the integrals over the integrals over the large arcs vanish and that the
-convergence times for the **direct part**, **QNM sum**, and **tail** agree with
-the contour decomposition in the paper, within the scope stated below.
+decomposition. The proofs show that the integrals over the large arcs vanish.
+They also give convergence times for the **direct part**, **QNM sum**, and
+**tail** that agree with the contour decomposition in the paper, within the
+scope stated below.
 
 The [main branch](https://github.com/JunquanSu/Schwarzschild_Greens_Function_Decomposition_Data/tree/main)
 is the data repository for
@@ -27,8 +28,8 @@ the same units.
   for `t < d`; the lower integral vanishes for `t > b`, along the specified
   common radius sequence.
 - The direct part and reflected part have their own proved conditions for
-  these arc integrals to vanish. The same-side interval `d < t < b` admits the mixed contours
-  in the PDF. Opposite-side points have `d = b` and no such interval.
+  these arc integrals to vanish. The same-side interval `d < t < b` admits
+  the mixed contours in the PDF. Opposite-side points have `d = b` and no such interval.
 - For two points on the right, the direct part's PIA integral converges at
   high frequency for `t < x + x'`. Its direct NIA integral converges at high
   frequency for `t > -(x + x')`. Frequency zero is treated by one common
