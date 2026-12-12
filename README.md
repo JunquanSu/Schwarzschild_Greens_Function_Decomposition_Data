@@ -13,7 +13,3 @@ integrals over the large arcs vanish and that the convergence times for the **di
 They cover the gravitational Regge–Wheeler and Zerilli equations for each
 fixed ell >= 2 and finite source and observer positions, under the precise
 conditions stated in the PDF. The time-boundary equalities are excluded.
-
-The PDF is marked **“AI-generated. Do not use directly for publication.”**
-The proof branch contains only this PDF, the Lean sources, and the files
-needed to build and check them. LaTeX sources are not public.
