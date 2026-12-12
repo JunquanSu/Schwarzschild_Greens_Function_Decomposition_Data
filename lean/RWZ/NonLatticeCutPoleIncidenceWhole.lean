@@ -1,0 +1,52 @@
+import RWZ.NonLatticeCutPoleIncidenceRight
+
+namespace RWZ.NonLatticeCutPole.RealRate
+open Set Filter Metric Complex ExteriorJost
+open NonASStripIncidence
+open scoped Topology
+
+/-- A tested actual Delta-zero condition gives BOTH-row equality on the
+WHOLE chosen half-strip, using the already constructed actual strip state.
+No desired matching equality is an input. The Delta test is eliminated
+only by the later non-AS contradiction, not by this intermediate theorem. -/
+theorem actual_half_strip_match_of_W_zero (ell : ℕ) (hell : 2≤ell) {β : ℝ} (hN : 0<β)
+    (upper : Bool) (hD : ContinuedUP.fullW .axial ell hell (NegativeRadialCharts.sign upper) (freq β)=0) :
+    EqOn (horizonExteriorBridgeState .axial ell hell (freq β))
+      (fun X=>coefficient ell hell β upper •
+        (radialValue (multipoleL ell) β upper X,radialFirst (multipoleL ell) β upper X)) (halfStrip upper) := by
+  have hf := (horizon_exterior_bridge_state_analytic .axial ell hell (freq β)).mono
+    (show halfStrip upper⊆horizonExteriorStateStrip from inter_subset_left)
+  have hg : AnalyticOnNhd ℂ (fun X=>coefficient ell hell β upper •
+      (radialValue (multipoleL ell) β upper X,radialFirst (multipoleL ell) β upper X)) (halfStrip upper) := by
+    intro X hX
+    have hc : AnalyticAt ℂ (fun _ : ℂ=>coefficient ell hell β upper) X := analyticAt_const
+    exact hc.smul ((actual_radial_value_analytic (multipoleL ell) β upper X hX).prod
+      (actual_radial_first_analytic (multipoleL ell) β upper X hX))
+  apply hf.eqOn_of_preconnected_of_eventuallyEq hg (half_strip_convex upper).isPreconnected (test_point_mem upper)
+  have ho : IsOpen ((halfStrip upper)∩{X : ℂ | 0<X.re}) :=
+    (half_strip_open upper).inter (isOpen_lt continuous_const Complex.continuous_re)
+  filter_upwards [ho.mem_nhds (show testPoint upper∈(halfStrip upper)∩{X : ℂ | 0<X.re} from
+    ⟨test_point_mem upper,test_point_right upper⟩)] with X hX
+  exact actual_right_match_of_W_zero ell hell hN upper hD hX.1 hX.2
+
+/-- Literal actual left Frobenius rows versus the SAME actual UP radial
+chart, with the nonzero matching coefficient derived above. -/
+theorem actual_left_rows_of_W_zero (ell : ℕ) (hell : 2≤ell) {β : ℝ} (hN : 0<β) (hn : NonLattice (β/2))
+    (upper : Bool) (hD : ContinuedUP.fullW .axial ell hell (NegativeRadialCharts.sign upper) (freq β)=0)
+    {X : ℂ} (hX : X∈halfStrip upper) (hl : X.re<0) :
+    coefficient ell hell β upper*Charts.value (multipoleL ell) β upper
+        (physicalComplexRho (-Complex.exp X))=physicalFrobeniusHorizon (physicalRWCoeff (multipoleL ell)) (freq β) X ∧
+    coefficient ell hell β upper*Charts.first (multipoleL ell) β upper
+        (physicalComplexRho (-Complex.exp X))=physicalFrobeniusHorizonState (physicalRWCoeff (multipoleL ell)) (freq β) X := by
+  have he := actual_half_strip_match_of_W_zero ell hell hN upper hD hX
+  have hh := horizon_exterior_bridge_matches_left .axial ell hell (freq β)
+    (freq_nonresonant hn)
+      (show X∈horizonExteriorBridgeLeftDomain from ⟨hX.1,hl⟩)
+  have hc := he.symm.trans hh
+  constructor
+  · simpa only [Prod.smul_mk,smul_eq_mul,radialValue,horizon_exterior_state_rho_left hl,
+      horizonExteriorStateLeftH] using congrArg Prod.fst hc
+  · simpa only [Prod.smul_mk,smul_eq_mul,radialFirst,horizon_exterior_state_rho_left hl,
+      horizonExteriorStateLeftFirst] using congrArg Prod.snd hc
+
+end RWZ.NonLatticeCutPole.RealRate
